@@ -41,5 +41,14 @@ resource "aws_resiliencehub_resiliency_policy" "resiliencehub_resiliency_policie
       }
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
